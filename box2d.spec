@@ -8,25 +8,14 @@
 
 Summary:	A 2D physics engine for games
 Name:		box2d
-Version:	3.1.1
-Release:	2
+Version:	3.2.0
+Release:	1
 Group:		System/Libraries
 License:	BSD
 Url:		https://www.box2d.org
 Source:		https://github.com/erincatto/box2d/archive/v%{version}/%{name}-%{version}.tar.gz
-#Patch0:		https://src.fedoraproject.org/rpms/Box2D/raw/master/f/Box2D-2.3.1-cmake.patch
-Patch1:			noenkit.patch
 BuildRequires:	cmake
 BuildRequires:	ninja
-BuildRequires:	glfw-devel
-BuildRequires:	pkgconfig(glut)
-BuildRequires:	pkgconfig(x11)
-BuildRequires:	pkgconfig(glew)
-BuildRequires:	pkgconfig(xrandr)
-BuildRequires:	pkgconfig(xinerama)
-BuildRequires:	pkgconfig(xkbcommon)
-BuildRequires:	pkgconfig(xcursor)
-BuildRequires:	pkgconfig(xi)
 
 %description
 Box2D is a 2D rigid body simulation library for games. Programmers can use it
@@ -86,11 +75,11 @@ your game engine.
 %prep
 %autosetup -p1
 %cmake \
-	-DBOX2D_INSTALL:BOOL=ON \
-	-DBOX2D_BUILD_SHARED:BOOL=ON \
-	-DBOX2D_BUILD_UNIT_TESTS:BOOL=OFF \
-	-DBOX2D_BUILD_TESTBED:BOOL=OFF \
-	-DBOX2D_SAMPLES=OFF \
+	-DBUILD_SHARED_LIBS:BOOL=ON \
+	-DBOX2D_SAMPLES:BOOL=OFF \
+	-DBOX2D_UNIT_TESTS:BOOL=OFF \
+	-DBOX2D_BENCHMARKS:BOOL=OFF \
+	-DBOX2D_DOCS:BOOL=OFF \
 	-DCMAKE_SHARED_LINKER_FLAGS="-lm" \
 	-DCMAKE_C_STANDARD_LIBRARIES="-lm" \
 	-G Ninja
