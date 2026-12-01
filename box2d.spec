@@ -90,21 +90,3 @@ export LDFLAGS="$LDFLAGS -lm"
 
 %install
 %ninja_install -C build
-
-# Add pkgconfig file
-mkdir %{buildroot}%{_libdir}/pkgconfig
-
-cat > box2d.pc << 'EOF'
-prefix=%{_prefix}
-exec_prefix=${prefix}
-libdir=%{_libdir}
-includedir=%{_includedir}
-
-Name: box2d
-Description: 2D physics engine
-Version: %{version}
-Libs: -L${libdir} -lbox2d
-Cflags: -I${includedir}/box2d
-EOF
-
-mv -f box2d.pc %{buildroot}%{_libdir}/pkgconfig/box2d.pc
